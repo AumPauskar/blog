@@ -1,0 +1,7 @@
+{{- if .TableOfContents -}}
+  {{- $open := .Params.TocOpen | default site.Params.tocopen | default false -}}
+  <details class="ac-toc" {{ if $open }}open{{ end }}>
+    <summary>Table of Contents</summary>
+    {{ .TableOfContents }}
+  </details>
+{{- end -}}

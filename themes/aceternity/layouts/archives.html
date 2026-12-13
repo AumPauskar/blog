@@ -1,0 +1,29 @@
+{{- define "main" }}
+<header class="ac-page-header">
+  {{- partial "breadcrumbs.html" . -}}
+  <h1 class="ac-page-title">{{ .Title }}</h1>
+  <p class="ac-page-desc">Chronological timeline of all engineering notes and posts.</p>
+</header>
+
+{{- $pages := where site.RegularPages "Type" "in" (site.Params.mainSections | default (slice "posts")) -}}
+<div class="ac-timeline">
+  {{- range ($pages.GroupByPublishDate "2006") }}
+    {{- if ne .Key "0001" }}
+    <section class="ac-timeline-year">
+      <div class="ac-timeline-node" aria-hidden="true"></div>
+      <h2 style="margin:0;font-size:1.35rem;">{{ .Key }} <span style="font-size:0.85rem;color:var(--text-subtle);font-weight:500;">({{ len .Pages }})</span></h2>
+      <ul class="ac-timeline-list">
+        {{- range .Pages }}
+        <li>
+          <a class="ac-timeline-entry" href="{{ .Permalink }}">
+            <span style="font-weight:600;">{{ .Title }}</span>
+            <time datetime="{{ .Date.Format "2006-01-02" }}" style="font-size:0.8rem;color:var(--text-subtle);white-space:nowrap;">{{ .Date.Format "Jan 2" }}</time>
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  {{- end }}
+</div>
+{{- end }}

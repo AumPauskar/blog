@@ -1,0 +1,7 @@
+name = "aceternity"
+license = "MIT"
+description = "Custom Aceternity UI inspired Hugo blog theme with spotlight cards, bento grid, tracing beam, command palette search, and light/dark/system theme."
+min_version = "0.158.0"
+
+[author]
+  name = "Aum Pauskar"

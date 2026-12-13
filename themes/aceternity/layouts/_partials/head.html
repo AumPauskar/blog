@@ -1,0 +1,64 @@
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+{{- if and (or hugo.IsProduction (eq site.Params.env "production")) (ne .Params.robotsNoIndex true) }}
+<meta name="robots" content="index, follow">
+{{- else }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
+
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ site.Title }}{{ end }}</title>
+
+{{- $desc := .Description | default (.Summary | plainify) | default site.Params.profileMode.subtitle | default site.Params.description -}}
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ .Params.author | default site.Params.author }}">
+{{- with (.Params.tags | default site.Params.keywords) }}
+<meta name="keywords" content="{{ delimit . ", " }}">
+{{- end }}
+<link rel="canonical" href="{{ .Params.canonicalURL | default .Permalink }}">
+
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta name="twitter:description" content="{{ $desc }}">
+
+{{- range .AlternativeOutputFormats }}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type | html }}" href="{{ .Permalink | safeURL }}" title="{{ .Name }}">
+{{- end }}
+
+<link rel="icon" href="{{ site.Params.assets.favicon | default "favicon.ico" | absURL }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ site.Params.assets.favicon16x16 | default "favicon-16x16.png" | absURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ site.Params.assets.favicon32x32 | default "favicon-32x32.png" | absURL }}">
+<link rel="apple-touch-icon" href="{{ site.Params.assets.apple_touch_icon | default "apple-touch-icon.png" | absURL }}">
+<meta name="theme-color" content="#2e2e33">
+
+<script>
+  (function () {
+    var stored = localStorage.getItem("pref-theme");
+    var mode = (stored === "light" || stored === "dark") ? stored : "system";
+    var resolved = mode === "system"
+      ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      : mode;
+    document.documentElement.dataset.themeMode = mode;
+    document.documentElement.dataset.theme = resolved;
+  })();
+</script>
+
+{{- $css := resources.Get "css/aceternity.css" | resources.Minify -}}
+{{- if not site.Params.assets.disableFingerprinting -}}
+  {{- $css = $css | fingerprint -}}
+  <link crossorigin="anonymous" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" rel="stylesheet">
+{{- else -}}
+  <link crossorigin="anonymous" href="{{ $css.RelPermalink }}" rel="stylesheet">
+{{- end -}}
+
+{{- if and (or hugo.IsProduction (eq site.Params.env "production")) site.Config.Services.GoogleAnalytics.ID -}}
+  {{- template "_internal/google_analytics.html" . -}}
+{{- end -}}
+
+{{- partial "extend_head.html" . -}}

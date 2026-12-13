@@ -1,0 +1,19 @@
+{{- define "main" }}
+<header class="ac-page-header">
+  {{- partial "breadcrumbs.html" . -}}
+  <h1 class="ac-page-title">{{ .Title }}</h1>
+  {{- with .Description }}
+    <p class="ac-page-desc">{{ . }}</p>
+  {{- end }}
+</header>
+
+{{- $pages := .RegularPagesRecursive -}}
+{{- $paginator := .Paginate $pages -}}
+<div class="ac-grid">
+  {{- range $paginator.Pages }}
+    {{- partial "post_card.html" . -}}
+  {{- end }}
+</div>
+
+{{- partial "pagination.html" . -}}
+{{- end }}

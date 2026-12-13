@@ -1,0 +1,19 @@
+{{- define "main" }}
+<header class="ac-page-header">
+  {{- partial "breadcrumbs.html" . -}}
+  <h1 class="ac-page-title">{{ .Title }}</h1>
+  <p class="ac-page-desc">Browse posts grouped by tag.</p>
+</header>
+
+<div class="ac-bento-topics">
+  {{- range .Data.Terms.ByCount }}
+    {{- if ne .Name "" }}
+    <div class="ac-card ac-topic-card">
+      <a class="ac-card-link" href="{{ .Page.Permalink }}" aria-label="Tag {{ .Name }}"></a>
+      <span class="ac-topic-name">#{{ .Name }}</span>
+      <span class="ac-topic-count">{{ .Count }} {{ if eq .Count 1 }}post{{ else }}posts{{ end }}</span>
+    </div>
+    {{- end }}
+  {{- end }}
+</div>
+{{- end }}

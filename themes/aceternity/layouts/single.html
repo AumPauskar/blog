@@ -1,0 +1,80 @@
+{{- define "main" }}
+<article class="ac-article-layout">
+  <div class="ac-tracing-beam" aria-hidden="true">
+    <div class="ac-tracing-fill"></div>
+    <div class="ac-tracing-dot"></div>
+  </div>
+
+  <header class="ac-page-header">
+    {{- partial "breadcrumbs.html" . -}}
+    <h1 class="ac-page-title">{{ .Title }}</h1>
+    {{- with .Description }}
+      <p class="ac-page-desc">{{ . }}</p>
+    {{- end }}
+
+    {{- if not .Params.hidemeta }}
+    <div class="ac-post-meta">
+      {{- if not .Date.IsZero }}
+        <span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (site.Params.DateFormat | default "January 2, 2006") }}</time></span>
+        <span>&middot;</span>
+      {{- end }}
+      <span>{{ .ReadingTime }} min read</span>
+      <span>&middot;</span>
+      <span>{{ .WordCount }} words</span>
+      {{- with (.Params.author | default site.Params.author) }}
+        <span>&middot;</span>
+        <span>{{ . }}</span>
+      {{- end }}
+      {{- with .Params.editPost }}
+        {{- if and .URL $.File }}
+          <span>&middot;</span>
+          <a href="{{ .URL }}{{ if .appendFilePath }}/{{ $.File.Path }}{{ end }}" target="_blank" rel="noopener" style="color:var(--accent);">{{ .Text | default "Suggest Changes" }}</a>
+        {{- end }}
+      {{- end }}
+    </div>
+    {{- end }}
+
+    {{- with .Params.tags }}
+      {{- $hasTag := false -}}
+      {{- range . }}{{ if ne (trim . " ") "" }}{{ $hasTag = true }}{{ end }}{{ end -}}
+      {{- if $hasTag }}
+      <div class="ac-tag-row" style="margin-top:12px;">
+        {{- range . }}
+          {{- $clean := trim . " " -}}
+          {{- if $clean }}
+            <a class="ac-tag" href="{{ "tags/" | absLangURL }}{{ $clean | urlize }}/">#{{ $clean }}</a>
+          {{- end }}
+        {{- end }}
+      </div>
+      {{- end }}
+    {{- end }}
+  </header>
+
+  {{- if (.Param "showToc") }}
+    {{- partial "toc.html" . -}}
+  {{- end }}
+
+  <div class="ac-prose">
+    {{ .Content }}
+  </div>
+
+  {{- if or .PrevInSection .NextInSection }}
+  <nav class="ac-post-nav" aria-label="Post navigation">
+    {{- with .PrevInSection }}
+      <div class="ac-card">
+        <a class="ac-card-link" href="{{ .Permalink }}" aria-label="Previous: {{ .Title }}"></a>
+        <span style="font-size:0.78rem;color:var(--text-subtle);">&larr; Previous</span>
+        <strong style="font-size:0.95rem;">{{ .Title }}</strong>
+      </div>
+    {{- end }}
+    {{- with .NextInSection }}
+      <div class="ac-card" style="text-align:right;">
+        <a class="ac-card-link" href="{{ .Permalink }}" aria-label="Next: {{ .Title }}"></a>
+        <span style="font-size:0.78rem;color:var(--text-subtle);">Next &rarr;</span>
+        <strong style="font-size:0.95rem;">{{ .Title }}</strong>
+      </div>
+    {{- end }}
+  </nav>
+  {{- end }}
+</article>
+{{- end }}

@@ -3,7 +3,7 @@
     {{- if and (not .Params.searchHidden) (ne .Layout `archives`) (ne .Layout `search`) }}
     {{- $topic := "" -}}
     {{- with .File }}{{ $topic = path.Base .Dir }}{{ end -}}
-    {{- $index = $index | append (dict "title" .Title "tags" .Params.tags "topic" $topic "description" .Description "content" .Plain "permalink" .Permalink "summary" .Summary) -}}
+    {{- $index = $index | append (dict "title" .Title "tags" .Params.tags "topic" $topic "description" .Description "content" .Plain "permalink" .Permalink "summary" (.Summary | plainify)) -}}
     {{- end }}
 {{- end -}}
 {{- $index | jsonify -}}

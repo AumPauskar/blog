@@ -1,0 +1,11 @@
+{{- define "main" }}
+<section class="ac-hero" style="padding:72px 0;">
+  <span class="ac-pill">404 &middot; Not Found</span>
+  <h1 class="ac-hero-title">Page not found</h1>
+  <p class="ac-hero-sub">The page you requested doesn't exist or was moved.</p>
+  <div class="ac-hero-actions">
+    <a class="ac-btn ac-btn-primary" href="{{ "" | absLangURL }}">Back Home</a>
+    <a class="ac-btn" href="{{ "search/" | absLangURL }}">Search Topics</a>
+  </div>
+</section>
+{{- end }}

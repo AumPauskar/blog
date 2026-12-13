@@ -1,0 +1,20 @@
+<nav class="ac-breadcrumbs" aria-label="Breadcrumb">
+  <a href="{{ "" | absLangURL }}">Home</a>
+  {{- $url := "" -}}
+  {{- $parts := split (trim .RelPermalink "/") "/" -}}
+  {{- range $i, $p := $parts -}}
+    {{- if and $p (lt $i (sub (len $parts) 1)) -}}
+      {{- $url = printf "%s/%s" $url $p -}}
+      <span>/</span>
+      {{- with site.GetPage $url -}}
+        <a href="{{ .Permalink }}">{{ .Title }}</a>
+      {{- else -}}
+        <span>{{ replace $p "_" " " | title }}</span>
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not .IsHome -}}
+    <span>/</span>
+    <span>{{ .Title }}</span>
+  {{- end -}}
+</nav>

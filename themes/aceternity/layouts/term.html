@@ -1,0 +1,16 @@
+{{- define "main" }}
+<header class="ac-page-header">
+  {{- partial "breadcrumbs.html" . -}}
+  <h1 class="ac-page-title">#{{ .Title }}</h1>
+  <p class="ac-page-desc">{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }} tagged with "{{ .Title }}".</p>
+</header>
+
+{{- $paginator := .Paginate .Pages -}}
+<div class="ac-grid">
+  {{- range $paginator.Pages }}
+    {{- partial "post_card.html" . -}}
+  {{- end }}
+</div>
+
+{{- partial "pagination.html" . -}}
+{{- end }}

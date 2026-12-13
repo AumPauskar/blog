@@ -4,25 +4,3 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="{{ site.Title }}">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-{{- if (not site.Params.disableThemeToggle) -}}
-<script>
-    (function () {
-        var pref = localStorage.getItem("pref-theme");
-        document.documentElement.dataset.themeMode = (pref === "light" || pref === "dark") ? pref : "system";
-    })();
-</script>
-{{- end -}}
-{{- if and .IsHome site.Params.profileMode.enabled -}}
-{{- $indexURL := "index.json" | relLangURL -}}
-<link crossorigin="anonymous" rel="preload" as="fetch" href="{{ $indexURL }}">
-{{- $homeSearch := resources.Get "js/home-search.js" | js.Build (dict "params" (dict "fuseOpts" site.Params.fuseOpts "indexURL" $indexURL)) | resources.Minify -}}
-{{- $fusejs := resources.Get "js/fuse.basic.min.js" -}}
-{{- $license_js := resources.Get "js/license.js" -}}
-{{- if not site.Params.assets.disableFingerprinting -}}
-{{- $search := (slice $fusejs $license_js $homeSearch) | resources.Concat "assets/js/home-search.js" | fingerprint -}}
-<script defer crossorigin="anonymous" src="{{ $search.RelPermalink }}" integrity="{{ $search.Data.Integrity }}"></script>
-{{- else -}}
-{{- $search := (slice $fusejs $homeSearch) | resources.Concat "assets/js/home-search.js" -}}
-<script defer crossorigin="anonymous" src="{{ $search.RelPermalink }}"></script>
-{{- end -}}
-{{- end -}}
