@@ -16,6 +16,9 @@ googleAnalytics = "G-EV8NVH4QG5"
     disableXML = true
     minifyOutput = true
 
+[outputs]
+    home = ["HTML", "RSS", "JSON"]
+
 [params]
     env = 'production'
     title = "Aum's blogging site"
@@ -71,6 +74,9 @@ googleAnalytics = "G-EV8NVH4QG5"
         [[params.profileMode.buttons]]
             name = "Tags"
             url = "tags"
+        [[params.profileMode.buttons]]
+            name = "Search"
+            url = "search"
 
     [params.homeInfoParams]
         Title = "Hi there \U0001F44B"
@@ -86,6 +92,16 @@ googleAnalytics = "G-EV8NVH4QG5"
         [params.analytics.google]
             SiteVerificationTag = "XYZabc"
 
+    [params.fuseOpts]
+        isCaseSensitive = false
+        shouldSort = true
+        location = 0
+        distance = 100
+        threshold = 0.4
+        minMatchCharLength = 1
+        ignoreLocation = true
+        keys = ["title", "tags", "topic", "description", "summary", "content"]
+
 [markup.highlight]
     noClasses = false
     anchorLineNos = true
@@ -93,3 +109,27 @@ googleAnalytics = "G-EV8NVH4QG5"
     guessSyntax = true
     lineNos = true
     style = "monokai"
+
+[[menu.main]]
+    identifier = "posts"
+    name = "Posts"
+    pageRef = "/posts"
+    weight = 10
+
+[[menu.main]]
+    identifier = "tags"
+    name = "Tags"
+    pageRef = "/tags"
+    weight = 20
+
+[[menu.main]]
+    identifier = "archives"
+    name = "Archives"
+    pageRef = "/archives"
+    weight = 30
+
+[[menu.main]]
+    identifier = "search"
+    name = "Search"
+    pageRef = "/search"
+    weight = 40
