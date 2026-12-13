@@ -1,3 +1,11 @@
+{{- if (not site.Params.disableThemeToggle) -}}
+<script>
+    (function () {
+        var pref = localStorage.getItem("pref-theme");
+        document.documentElement.dataset.themeMode = (pref === "light" || pref === "dark") ? pref : "system";
+    })();
+</script>
+{{- end -}}
 {{- if and .IsHome site.Params.profileMode.enabled -}}
 {{- $indexURL := "index.json" | relLangURL -}}
 <link crossorigin="anonymous" rel="preload" as="fetch" href="{{ $indexURL }}">

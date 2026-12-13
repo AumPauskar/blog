@@ -1,0 +1,10 @@
+.theme-toggle .theme-icon {
+    display: none;
+}
+
+html[data-theme-mode="light"] .theme-toggle .theme-icon[data-mode="light"],
+html[data-theme-mode="dark"] .theme-toggle .theme-icon[data-mode="dark"],
+html[data-theme-mode="system"] .theme-toggle .theme-icon[data-mode="system"],
+html:not([data-theme-mode]) .theme-toggle .theme-icon[data-mode="system"] {
+    display: block;
+}
