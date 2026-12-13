@@ -34,8 +34,8 @@ jobs:
         uses: peaceiris/actions-hugo@v3
         with:
           # Pinning to a specific version prevents breaking changes from 'latest'.
-          # Version 0.125.4 is a stable and recent choice compatible with most themes.
-          hugo-version: '0.125.4'
+          # Match local Hugo version (>= 0.158.0 required by PaperMod).
+          hugo-version: '0.172.2'
           # Use the "extended" version of Hugo, which is required for SCSS/SASS support in many themes.
           extended: true
 

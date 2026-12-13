@@ -35,13 +35,13 @@ A blogging site made with [Hugo](https://gohugo.io/) using [papermod](https://th
    Because `hugo.toml` sets `baseURL = 'https://aumpauskar.github.io/blog/'`, Hugo serves the site under `/blog/` (typically `http://localhost:1313/blog/`).
 
 ### Troubleshooting: `partial "partials/templates/_funcs/get-page-images" not found`
-Newer Hugo versions (e.g., `v0.146+` / `v0.172.2`) fail on the `partials/` prefix in older PaperMod commits, while CI builds with Hugo Extended `0.144.1` (see `.github/workflows/hugo.yaml`). If you see this error locally, use one of these options:
+Newer Hugo versions (e.g., `v0.146+` / `v0.172.2`) fail on the `partials/` prefix in older PaperMod commits, while CI builds with Hugo Extended `0.172.2` (see `.github/workflows/hugo.yaml`). If you see this error locally, use one of these options:
 - **Update PaperMod to the latest upstream commit** (recommended):
   ```bash
   git submodule update --remote themes/PaperMod
   hugo server
   ```
-- **Match the CI Hugo version**: install `hugo_extended` `v0.144.1`.
+- **Match the CI Hugo version**: install `hugo_extended` `v0.172.2` (or `v0.158.0+`).
 - **Override the affected partials locally**: copy `themes/PaperMod/layouts/partials/templates/opengraph.html`, `twitter_cards.html`, and `schema_json.html` into `layouts/partials/templates/` and change `"partials/templates/_funcs/get-page-images"` to `"templates/_funcs/get-page-images"`.
 
 ## Creating new files 📄
