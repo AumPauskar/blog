@@ -28,9 +28,9 @@ A blogging site made with [Hugo](https://gohugo.io/) using [papermod](https://th
    ```
 2. **Start the Hugo development server** from the repository root:
    ```bash
-   hugo server
+   hugo server --renderToMemory
    ```
-   Use `hugo server -D` to include draft posts.
+   Use `hugo server -D --renderToMemory` to include draft posts (`--renderToMemory` avoids writing generated files to `public/`).
 3. **Preview in your browser**:
    Because `hugo.toml` sets `baseURL = 'https://aumpauskar.github.io/blog/'`, Hugo serves the site under `/blog/` (typically `http://localhost:1313/blog/`).
 
