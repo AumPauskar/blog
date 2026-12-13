@@ -466,3 +466,32 @@ Additional options
     ```
 
     5. Reboot the system and check if the windows settings pops up
+
+4. Timesync issues: A clock shift happens because Windows and Linux use different conventions for the motherboard's Real-Time Clock (RTC) - the battery-backed hardware clock that keeps time when the PC is powered off.
+
+    - How the Conflict Occurs
+
+        Hardware Clock (RTC) holds a single value: The motherboard only stores one raw timestamp; it does not track time zones or daylight saving conventions on its own.
+
+        Linux's default assumption (UTC): Linux traditionally treats the RTC as Coordinated Universal Time (UTC) and applies your local time zone offset (+05:30 for IST) in software when displaying the clock.
+
+        Windows's default assumption (Local Time): Windows treats the RTC value directly as wall-clock local time and assumes the RTC already includes the local time zone offset.
+
+    - What Happens During an OS Switch
+
+        In Linux (UTC mode): Your clock reads 21:54 IST, so Linux writes 16:24 (UTC) to the RTC.
+
+        Reboot into Windows: Windows reads the RTC (16:24) and displays 16:24 as your local time-shifting the clock backward by 5 hours 30 minutes in IST.
+
+        Sync or manual adjustment in Windows: When Windows corrects or syncs the time to 21:54, it writes 21:54 back into the RTC.
+
+        Reboot back into Linux: Linux reads 21:54 as UTC and adds +05:30, pushing the displayed time forward to 03:24 the next day.
+
+How the Linux-Side Fix Changes This
+
+Running sudo timedatectl set-local-rtc 1 --adjust-system-clock records local in /etc/adjtime and tells systemd to read and write wall-clock local time to the RTC instead of UTC. Both operating systems then interpret the same raw hardware value consistently.
+
+**TLDR**;
+```bash
+sudo timedatectl set-local-rtc 1 --adjust-system-clock
+```
