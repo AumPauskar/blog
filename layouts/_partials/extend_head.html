@@ -1,3 +1,9 @@
+{{- $manifest := resources.Get "pwa/manifest.webmanifest" | resources.ExecuteAsTemplate "manifest.webmanifest" site.Home -}}
+<link rel="manifest" href="{{ $manifest.RelPermalink }}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="{{ site.Title }}">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 {{- if (not site.Params.disableThemeToggle) -}}
 <script>
     (function () {

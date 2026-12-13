@@ -1,0 +1,39 @@
+{{- $base := "" | relLangURL -}}
+{
+  "name": {{ site.Title | jsonify }},
+  "short_name": "Aum's Blog",
+  "description": {{ (site.Params.profileMode.subtitle | default site.Params.description) | jsonify }},
+  "id": {{ $base | jsonify }},
+  "start_url": {{ $base | jsonify }},
+  "scope": {{ $base | jsonify }},
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1d1e20",
+  "theme_color": "#2e2e33",
+  "icons": [
+    {
+      "src": {{ printf "%sicons/icon-192.png" $base | jsonify }},
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": {{ printf "%sicons/icon-512.png" $base | jsonify }},
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": {{ printf "%sicons/icon-maskable-512.png" $base | jsonify }},
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": {{ printf "%sicons/icon.svg" $base | jsonify }},
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
